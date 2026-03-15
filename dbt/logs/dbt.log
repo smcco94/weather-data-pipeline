@@ -1,0 +1,234 @@
+[0m20:32:42.035898 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f6402276150>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f6402276210>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f64022751d0>]}
+
+
+============================== 20:32:42.040560 | 868440f3-e93b-47f3-9c2f-53a466794545 ==============================
+[0m20:32:42.040560 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:32:42.040873 [debug] [MainThread]: running dbt with arguments {'cache_selected_only': 'False', 'log_format': 'default', 'use_colors': 'True', 'target_path': 'None', 'partial_parse': 'True', 'debug': 'False', 'printer_width': '80', 'send_anonymous_usage_stats': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'no_print': 'None', 'write_json': 'True', 'profiles_dir': '/root/.dbt', 'use_experimental_parser': 'False', 'version_check': 'True', 'empty': 'None', 'introspect': 'True', 'static_parser': 'True', 'warn_error': 'None', 'invocation_command': 'dbt debug', 'indirect_selection': 'eager', 'log_path': '/usr/app/logs', 'quiet': 'False', 'log_cache_events': 'False'}
+[0m20:32:42.051386 [info ] [MainThread]: dbt version: 1.11.7
+[0m20:32:42.051657 [info ] [MainThread]: python version: 3.11.2
+[0m20:32:42.051827 [info ] [MainThread]: python path: /usr/local/bin/python
+[0m20:32:42.051969 [info ] [MainThread]: os info: Linux-6.12.74+deb13+1-amd64-x86_64-with-glibc2.31
+[0m20:32:42.083293 [info ] [MainThread]: Using profiles dir at /root/.dbt
+[0m20:32:42.083612 [info ] [MainThread]: Using profiles.yml file at /root/.dbt/profiles.yml
+[0m20:32:42.083798 [info ] [MainThread]: Using dbt_project.yml file at /usr/app/dbt_project.yml
+[0m20:32:42.144291 [info ] [MainThread]: Configuration:
+[0m20:32:42.144655 [info ] [MainThread]:   profiles.yml file [[31mERROR invalid[0m]
+[0m20:32:42.144875 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m20:32:42.145051 [info ] [MainThread]: Required dependencies:
+[0m20:32:42.145244 [debug] [MainThread]: Executing "git --help"
+[0m20:32:42.152672 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m20:32:42.153072 [debug] [MainThread]: STDERR: "b''"
+[0m20:32:42.153301 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m20:32:42.153531 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m20:32:42.153755 [info ] [MainThread]: [31m1 check failed:[0m
+[0m20:32:42.153970 [info ] [MainThread]: Profile loading failed for the following reason:
+Runtime Error
+  Credentials in profile "weather_pipeline", target "dev" invalid: '${CLICKHOUSE_PORT}' is not valid under any of the given schemas
+
+
+[0m20:32:42.154858 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.14783186, "process_in_blocks": "39112", "process_kernel_time": 0.204673, "process_mem_max_rss": "102624", "process_out_blocks": "1728", "process_user_time": 0.861988}
+[0m20:32:42.155109 [debug] [MainThread]: Command `dbt debug` failed at 20:32:42.155055 after 0.15 seconds
+[0m20:32:42.155304 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f64022d2e90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f64022d1a10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f64066c1310>]}
+[0m20:32:42.155498 [debug] [MainThread]: Flushing usage events
+[0m20:32:42.800329 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:39:01.455494 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faf5429e450>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faf5429a0d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faf5429ded0>]}
+
+
+============================== 20:39:01.462920 | 71e560dd-c15f-4fb0-ba23-fcef5ba228fe ==============================
+[0m20:39:01.462920 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:39:01.463380 [debug] [MainThread]: running dbt with arguments {'write_json': 'True', 'profiles_dir': '/root/.dbt', 'empty': 'None', 'no_print': 'None', 'use_colors': 'True', 'log_cache_events': 'False', 'version_check': 'True', 'static_parser': 'True', 'quiet': 'False', 'indirect_selection': 'eager', 'log_format': 'default', 'printer_width': '80', 'invocation_command': 'dbt debug', 'cache_selected_only': 'False', 'introspect': 'True', 'log_path': '/usr/app/logs', 'warn_error': 'None', 'debug': 'False', 'fail_fast': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True'}
+[0m20:39:01.477105 [info ] [MainThread]: dbt version: 1.11.7
+[0m20:39:01.477506 [info ] [MainThread]: python version: 3.11.2
+[0m20:39:01.477818 [info ] [MainThread]: python path: /usr/local/bin/python
+[0m20:39:01.478022 [info ] [MainThread]: os info: Linux-6.12.74+deb13+1-amd64-x86_64-with-glibc2.31
+[0m20:39:01.478546 [error] [MainThread]: Encountered an error:
+Runtime Error
+  Syntax error near line 7
+  ------------------------------
+  4  |   outputs:
+  5  |     dev:
+  6  |       type: clickhouse
+  7  |       host: {{ env_var('CLICKHOUSE_HOST')}}
+  8  |       port: {{ env_var('CLICKHOUSE_PORT')}}
+  9  |       user: {{ env_var('CLICKHOUSE_USER')}}
+  10 |       password: {{ env_var('CLICKHOUSE_PASSWORD')}}
+  
+  Raw Error:
+  ------------------------------
+  while constructing a mapping
+    in "<unicode string>", line 7, column 13
+  found unhashable key
+    in "<unicode string>", line 7, column 14
+[0m20:39:01.479563 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.026714645, "process_in_blocks": "38688", "process_kernel_time": 0.241077, "process_mem_max_rss": "99368", "process_out_blocks": "1720", "process_user_time": 1.029686}
+[0m20:39:01.479952 [debug] [MainThread]: Command `dbt debug` failed at 20:39:01.479866 after 0.03 seconds
+[0m20:39:01.480224 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faf542ab8d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faf542a9590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7faf5429fe10>]}
+[0m20:39:01.480504 [debug] [MainThread]: Flushing usage events
+[0m20:39:02.128117 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:40:59.058273 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f5a4907df10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f5a4906dd10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f5a490739d0>]}
+
+
+============================== 20:40:59.065073 | b009edcd-3c30-4ca4-b2e9-519e27688146 ==============================
+[0m20:40:59.065073 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:40:59.065484 [debug] [MainThread]: running dbt with arguments {'invocation_command': 'dbt debug', 'quiet': 'False', 'indirect_selection': 'eager', 'target_path': 'None', 'log_format': 'default', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'version_check': 'True', 'warn_error': 'None', 'printer_width': '80', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'log_path': '/usr/app/logs', 'profiles_dir': '/root/.dbt', 'introspect': 'True', 'log_cache_events': 'False', 'cache_selected_only': 'False', 'write_json': 'True', 'no_print': 'None', 'use_experimental_parser': 'False', 'empty': 'None', 'debug': 'False', 'use_colors': 'True', 'fail_fast': 'False'}
+[0m20:40:59.078562 [info ] [MainThread]: dbt version: 1.11.7
+[0m20:40:59.079085 [info ] [MainThread]: python version: 3.11.2
+[0m20:40:59.079398 [info ] [MainThread]: python path: /usr/local/bin/python
+[0m20:40:59.079635 [info ] [MainThread]: os info: Linux-6.12.74+deb13+1-amd64-x86_64-with-glibc2.31
+[0m20:40:59.080438 [error] [MainThread]: Encountered an error:
+Runtime Error
+  Syntax error near line 7
+  ------------------------------
+  4  |   outputs:
+  5  |     dev:
+  6  |       type: clickhouse
+  7  |       host: {{ env_var('CLICKHOUSE_HOST') }}
+  8  |       port: {{ env_var('CLICKHOUSE_PORT') | as_native }}
+  9  |       user: {{ env_var('CLICKHOUSE_USER') }}
+  10 |       password: {{ env_var('CLICKHOUSE_PASSWORD') }}
+  
+  Raw Error:
+  ------------------------------
+  while constructing a mapping
+    in "<unicode string>", line 7, column 13
+  found unhashable key
+    in "<unicode string>", line 7, column 14
+[0m20:40:59.081578 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.026142458, "process_in_blocks": "38688", "process_kernel_time": 0.234054, "process_mem_max_rss": "99328", "process_out_blocks": "1712", "process_user_time": 1.077455}
+[0m20:40:59.081939 [debug] [MainThread]: Command `dbt debug` failed at 20:40:59.081861 after 0.03 seconds
+[0m20:40:59.082216 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f5a4907ce90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f5a4907ce50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f5a4d4e0550>]}
+[0m20:40:59.082511 [debug] [MainThread]: Flushing usage events
+[0m20:40:59.704202 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:43:12.498540 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2e50fe5850>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2e50fdb9d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2e50fd89d0>]}
+
+
+============================== 20:43:12.503414 | a33e2e48-fd46-416c-bd7d-46db9110880e ==============================
+[0m20:43:12.503414 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:43:12.503718 [debug] [MainThread]: running dbt with arguments {'no_print': 'None', 'target_path': 'None', 'cache_selected_only': 'False', 'use_experimental_parser': 'False', 'version_check': 'True', 'log_format': 'default', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'fail_fast': 'False', 'indirect_selection': 'eager', 'quiet': 'False', 'write_json': 'True', 'invocation_command': 'dbt debug', 'printer_width': '80', 'introspect': 'True', 'empty': 'None', 'log_path': '/usr/app/logs', 'warn_error': 'None', 'debug': 'False', 'static_parser': 'True', 'use_colors': 'True', 'partial_parse': 'True', 'log_cache_events': 'False', 'profiles_dir': '/root/.dbt', 'send_anonymous_usage_stats': 'True'}
+[0m20:43:12.513208 [info ] [MainThread]: dbt version: 1.11.7
+[0m20:43:12.513450 [info ] [MainThread]: python version: 3.11.2
+[0m20:43:12.513642 [info ] [MainThread]: python path: /usr/local/bin/python
+[0m20:43:12.513842 [info ] [MainThread]: os info: Linux-6.12.74+deb13+1-amd64-x86_64-with-glibc2.31
+[0m20:43:12.514395 [error] [MainThread]: Encountered an error:
+Runtime Error
+  Syntax error near line 8
+  ------------------------------
+  5  |     dev:
+  6  |       type: clickhouse
+  7  |       host: "{{ env_var('CLICKHOUSE_HOST') }}"
+  8  |       port: {{ env_var('CLICKHOUSE_PORT') | as_native }}
+  9  |       user: "{{ env_var('CLICKHOUSE_USER') }}"
+  10 |       password: "{{ env_var('CLICKHOUSE_PASSWORD') }}"
+  11 |       database: "{{ env_var('CLICKHOUSE_DB') }}"
+  
+  Raw Error:
+  ------------------------------
+  while constructing a mapping
+    in "<unicode string>", line 8, column 13
+  found unhashable key
+    in "<unicode string>", line 8, column 14
+[0m20:43:12.515254 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.020508572, "process_in_blocks": "58368", "process_kernel_time": 0.126867, "process_mem_max_rss": "99032", "process_out_blocks": "1712", "process_user_time": 0.793942}
+[0m20:43:12.515549 [debug] [MainThread]: Command `dbt debug` failed at 20:43:12.515486 after 0.02 seconds
+[0m20:43:12.515770 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2e50fe7050>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2e50fe4610>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2e5541c610>]}
+[0m20:43:12.516002 [debug] [MainThread]: Flushing usage events
+[0m20:43:13.164786 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:44:00.698607 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f4b672de490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f4b672da510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f4b672da0d0>]}
+
+
+============================== 20:44:00.704797 | 8e92f48a-0542-4066-a6d5-d7c0de8daab9 ==============================
+[0m20:44:00.704797 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:44:00.705245 [debug] [MainThread]: running dbt with arguments {'printer_width': '80', 'warn_error': 'None', 'profiles_dir': '/root/.dbt', 'no_print': 'None', 'send_anonymous_usage_stats': 'True', 'invocation_command': 'dbt debug', 'partial_parse': 'True', 'version_check': 'True', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_path': '/usr/app/logs', 'introspect': 'True', 'target_path': 'None', 'static_parser': 'True', 'fail_fast': 'False', 'indirect_selection': 'eager', 'log_format': 'default', 'log_cache_events': 'False', 'empty': 'None', 'write_json': 'True', 'quiet': 'False', 'use_experimental_parser': 'False', 'use_colors': 'True', 'debug': 'False'}
+[0m20:44:00.717306 [info ] [MainThread]: dbt version: 1.11.7
+[0m20:44:00.717706 [info ] [MainThread]: python version: 3.11.2
+[0m20:44:00.717916 [info ] [MainThread]: python path: /usr/local/bin/python
+[0m20:44:00.718106 [info ] [MainThread]: os info: Linux-6.12.74+deb13+1-amd64-x86_64-with-glibc2.31
+[0m20:44:00.756401 [info ] [MainThread]: Using profiles dir at /root/.dbt
+[0m20:44:00.756724 [info ] [MainThread]: Using profiles.yml file at /root/.dbt/profiles.yml
+[0m20:44:00.756868 [info ] [MainThread]: Using dbt_project.yml file at /usr/app/dbt_project.yml
+[0m20:44:00.811793 [info ] [MainThread]: Configuration:
+[0m20:44:00.812136 [info ] [MainThread]:   profiles.yml file [[31mERROR invalid[0m]
+[0m20:44:00.812290 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m20:44:00.812419 [info ] [MainThread]: Required dependencies:
+[0m20:44:00.812566 [debug] [MainThread]: Executing "git --help"
+[0m20:44:00.820355 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m20:44:00.820756 [debug] [MainThread]: STDERR: "b''"
+[0m20:44:00.820949 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m20:44:00.821139 [info ] [MainThread]: Connection test skipped since no profile was found
+[0m20:44:00.821279 [info ] [MainThread]: [31m1 check failed:[0m
+[0m20:44:00.821416 [info ] [MainThread]: Profile loading failed for the following reason:
+Runtime Error
+  Credentials in profile "weather_pipeline", target "dev" invalid: Runtime Error
+        schema: dev_analytics 
+        database: weather 
+        cluster: None 
+    On Clickhouse, database must be omitted or have the same value as schema.
+
+
+[0m20:44:00.822122 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.15139757, "process_in_blocks": "48592", "process_kernel_time": 0.227534, "process_mem_max_rss": "103016", "process_out_blocks": "1728", "process_user_time": 0.857317}
+[0m20:44:00.822376 [debug] [MainThread]: Command `dbt debug` failed at 20:44:00.822323 after 0.15 seconds
+[0m20:44:00.822604 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f4b6733be90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f4b67339d50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f4b6b735150>]}
+[0m20:44:00.822809 [debug] [MainThread]: Flushing usage events
+[0m20:44:01.454198 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m20:44:55.639058 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2c95b99f50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2c95b98750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2c95b9a2d0>]}
+
+
+============================== 20:44:55.643615 | 32fbf844-6e57-4c6b-9cd1-a0f92e9fe0b2 ==============================
+[0m20:44:55.643615 [info ] [MainThread]: Running with dbt=1.11.7
+[0m20:44:55.643928 [debug] [MainThread]: running dbt with arguments {'empty': 'None', 'use_colors': 'True', 'partial_parse': 'True', 'no_print': 'None', 'log_cache_events': 'False', 'cache_selected_only': 'False', 'profiles_dir': '/root/.dbt', 'invocation_command': 'dbt debug', 'log_format': 'default', 'quiet': 'False', 'write_json': 'True', 'introspect': 'True', 'printer_width': '80', 'fail_fast': 'False', 'send_anonymous_usage_stats': 'True', 'indirect_selection': 'eager', 'warn_error': 'None', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_path': '/usr/app/logs', 'static_parser': 'True', 'debug': 'False', 'use_experimental_parser': 'False', 'version_check': 'True'}
+[0m20:44:55.654924 [info ] [MainThread]: dbt version: 1.11.7
+[0m20:44:55.655227 [info ] [MainThread]: python version: 3.11.2
+[0m20:44:55.655441 [info ] [MainThread]: python path: /usr/local/bin/python
+[0m20:44:55.655652 [info ] [MainThread]: os info: Linux-6.12.74+deb13+1-amd64-x86_64-with-glibc2.31
+[0m20:44:55.692995 [info ] [MainThread]: Using profiles dir at /root/.dbt
+[0m20:44:55.693310 [info ] [MainThread]: Using profiles.yml file at /root/.dbt/profiles.yml
+[0m20:44:55.693515 [info ] [MainThread]: Using dbt_project.yml file at /usr/app/dbt_project.yml
+[0m20:44:55.694035 [info ] [MainThread]: adapter type: clickhouse
+[0m20:44:55.694219 [info ] [MainThread]: adapter version: 1.10.0
+[0m20:44:55.747468 [info ] [MainThread]: Configuration:
+[0m20:44:55.747770 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m20:44:55.747937 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m20:44:55.748087 [info ] [MainThread]: Required dependencies:
+[0m20:44:55.748256 [debug] [MainThread]: Executing "git --help"
+[0m20:44:55.749873 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m20:44:55.750076 [debug] [MainThread]: STDERR: "b''"
+[0m20:44:55.750225 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m20:44:55.750370 [info ] [MainThread]: Connection:
+[0m20:44:55.750531 [info ] [MainThread]:   driver: None
+[0m20:44:55.750667 [info ] [MainThread]:   host: clickhouse
+[0m20:44:55.750806 [info ] [MainThread]:   port: 8123
+[0m20:44:55.750936 [info ] [MainThread]:   user: admin
+[0m20:44:55.751064 [info ] [MainThread]:   schema: dev_analytics
+[0m20:44:55.751192 [info ] [MainThread]:   retries: 1
+[0m20:44:55.751318 [info ] [MainThread]:   cluster: None
+[0m20:44:55.751446 [info ] [MainThread]:   database_engine: None
+[0m20:44:55.751573 [info ] [MainThread]:   cluster_mode: False
+[0m20:44:55.751699 [info ] [MainThread]:   secure: False
+[0m20:44:55.751825 [info ] [MainThread]:   verify: False
+[0m20:44:55.751950 [info ] [MainThread]:   client_cert: None
+[0m20:44:55.752076 [info ] [MainThread]:   client_cert_key: None
+[0m20:44:55.752201 [info ] [MainThread]:   connect_timeout: 10
+[0m20:44:55.752326 [info ] [MainThread]:   send_receive_timeout: 300
+[0m20:44:55.752520 [info ] [MainThread]:   sync_request_timeout: 5
+[0m20:44:55.752688 [info ] [MainThread]:   compress_block_size: 1048576
+[0m20:44:55.752829 [info ] [MainThread]:   compression: 
+[0m20:44:55.752959 [info ] [MainThread]:   check_exchange: True
+[0m20:44:55.753082 [info ] [MainThread]:   custom_settings: None
+[0m20:44:55.753207 [info ] [MainThread]:   use_lw_deletes: False
+[0m20:44:55.753343 [info ] [MainThread]:   allow_automatic_deduplication: False
+[0m20:44:55.753475 [info ] [MainThread]:   tcp_keepalive: False
+[0m20:44:55.753719 [info ] [MainThread]: Registered adapter: clickhouse=1.10.0
+[0m20:44:55.803728 [debug] [MainThread]: Acquiring new clickhouse connection 'debug'
+[0m20:44:55.803997 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m20:44:55.882478 [debug] [MainThread]: dbt_clickhouse adapter: On debug: select 1 as id...
+[0m20:44:55.883865 [debug] [MainThread]: dbt_clickhouse adapter: SQL status: OK in 0.00 seconds
+[0m20:44:55.893407 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m20:44:55.893641 [info ] [MainThread]: [32mAll checks passed![0m
+[0m20:44:55.894291 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 0.28339243, "process_in_blocks": "53952", "process_kernel_time": 0.215673, "process_mem_max_rss": "111052", "process_out_blocks": "1752", "process_user_time": 0.904168}
+[0m20:44:55.894544 [debug] [MainThread]: Command `dbt debug` succeeded at 20:44:55.894489 after 0.28 seconds
+[0m20:44:55.894709 [debug] [MainThread]: Connection 'debug' was left open.
+[0m20:44:55.894856 [debug] [MainThread]: On debug: Close
+[0m20:44:55.895070 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2c9a169790>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2c959b4a50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7f2c95bfc190>]}
+[0m20:44:55.895270 [debug] [MainThread]: Flushing usage events
+[0m20:44:56.535330 [debug] [MainThread]: An error was encountered while trying to flush usage events

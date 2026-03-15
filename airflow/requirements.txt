@@ -1,0 +1,9 @@
+requests
+httpx
+pandas
+pyarrow
+pydantic
+clickhouse-connect
+python-dotenv
+tenacity
+sqlalchemy

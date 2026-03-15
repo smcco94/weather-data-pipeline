@@ -1,0 +1,37 @@
+name: 'weather_data_pipeline'
+version: '1.0.0'
+config-version: 2
+# IMPORTANTE: Esse nome deve ser o mesmo que você definiu no seu profiles.yml
+profile: 'weather_pipeline' 
+
+# Caminhos onde o dbt buscará cada tipo de arquivo
+model-paths: ["models"] # Onde ficam seus scripts SQL de transformação.
+analysis-paths: ["analyses"] # Para análises ad-hoc, não materializadas, apenas para exploração.
+test-paths: ["tests"] # Para testes de qualidade de dados (ex: verificar se não existem valores nulos em uma coluna crítica)
+seed-paths: ["seeds"] # Para arquivos CSV que você quer carregar como tabelas (ex: tabelas de dimensão estáticas)
+macro-paths: ["macros"] # Para funções personalizadas em Jinja (ex: uma função para calcular o índice de calor a partir de temperatura e umidade)
+snapshot-paths: ["snapshots"] # Para criar tabelas de histórico (ex: acompanhar mudanças em uma tabela de clientes ao longo do tempo)
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Configuração de Modelos (A parte mais importante!)
+models:
+  weather_pipeline:
+    # Camada Staging: Limpeza inicial e renomeação
+    staging:
+      +materialized: view # Boa prática: Use views para staging, pois são mais leves e refletem os dados brutos, mas cuidado com performance em tabelas muito grandes
+      +schema: staging # Use um schema separado para staging para isolar os dados brutos
+    
+    # Camada Intermediate: Regras de negócio complexas e joins
+    intermediate:
+      +materialized: ephemeral # Não cria tabela no banco, apenas CTEs. Deixa o banco limpo, mas dificulta o debug manual direto no banco de dados, pois a tabela não "existe" lá.
+    
+    # Camada Marts: Dados prontos para o BI (Star Schema / OBT)
+    marts:
+      +materialized: table # Boa prática: Use tabelas para marts, pois são otimizadas para leitura e geralmente menores, mas cuidado com o custo de armazenamento e atualização
+      +schema: analytics # Use um schema separado para analytics para isolar os dados prontos para consumo
+      +persist_docs: # Documentação: Envia descrições para o Data Warehouse
+        relation: true
+        columns: true

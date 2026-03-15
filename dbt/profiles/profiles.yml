@@ -1,0 +1,28 @@
+weather_pipeline:
+  target: dev # Define qual output será o padrão ao rodar 'dbt run'
+
+  outputs:
+    dev:
+      type: clickhouse
+      host: "{{ env_var('CLICKHOUSE_HOST') }}"
+      port: "{{ env_var('CLICKHOUSE_PORT') | as_native }}"
+      user: "{{ env_var('CLICKHOUSE_USER') }}"
+      password: "{{ env_var('CLICKHOUSE_PASSWORD') }}"
+      schema: dev_analytics # Boa prática: Use schemas separados por ambiente
+      secure: false
+      verify: false
+      # Configurações de Performance/FinOps (específicas do ClickHouse)
+      settings:
+        max_insert_block_size: 100000
+        connect_timeout: 10
+
+    # Aqui voce poderia criar o de produção por exemplo, usando variáveis de ambiente diferentes
+    # prod:
+    #   type: clickhouse
+    #   host: ${PROD_CLICKHOUSE_HOST}
+    #   port: ${PROD_CLICKHOUSE_PORT}
+    #   user: ${PROD_CLICKHOUSE_USER}
+    #   password: ${PROD_CLICKHOUSE_PASSWORD}
+    #   schema: analytics
+    #   secure: true
+    #   verify: true
